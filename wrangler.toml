@@ -1,0 +1,24 @@
+name = "room"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "room"
+database_id = "dc796a6b-0d50-444e-8fe0-4fe177a13a23"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "1ae126ecef634326bae1eefa0bf38864"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
