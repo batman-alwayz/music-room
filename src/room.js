@@ -131,6 +131,15 @@ export class Room {
         s.queue.splice(at, 0, track);
         break;
       }
+      case 'playNow': {
+        if (!okTrack(b)) break;
+        if (s.playing?.tid === b.tid) break;
+        const idx = s.queue.findIndex(q => q.tid === b.tid);
+        const track = idx >= 0 ? s.queue.splice(idx, 1)[0] : mk(b, who);
+        s.queue.unshift(track);
+        if (s.playing) await this.advance();
+        break;
+      }
       case 'addmany': {                                     // "Add all" from search results, kept in order
         let free = QUOTA - s.queue.filter(q => q.by === who).length;
         for (const t of (Array.isArray(b.tracks) ? b.tracks : []).slice(0, 50)) {
