@@ -1073,9 +1073,10 @@ function wire() {
     if (e.key !== 'Enter' || !e.target.value.trim()) return;
     $('#resbar').hidden = true; lastItems = [];
     lastItems = await search(e.target.value.trim(), $('#results'), t => [
-      h('button', { class: 'btn', 'data-add': t.tid, onclick: () => { send({ t: 'add', ...trackOf(t) }); } }, 'Add'),
-      h('button', { class: 'btn ghost', title: 'Save to playlist', onclick: () => pickPlaylist(trackOf(t)) }, '♪')
-    ]);
+    h('button', { class: 'btn', title: 'Play now', onclick: () => { send({ t: 'playNow', track: trackOf(t) }); } }, '▶ Play'),
+    h('button', { class: 'btn', 'data-add': t.tid, onclick: () => { send({ t: 'add', track: trackOf(t) }); } }, inRoom(t.tid) ? 'Added' : '+ Add'),
+    h('button', { class: 'btn ghost', title: 'Save to playlist', onclick: () => saveTrackToPl(t) }, '🔖')
+  ]);
     $('#resbar').hidden = !lastItems.length;
     render();
   });
