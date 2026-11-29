@@ -460,7 +460,7 @@ export function createVinyl(canvas, overlay, api) {
     const css = Math.max(96, frame * (N / 2) / DISC_REACH);   // the disc's edge lands exactly on the round frame
     canvas.style.width = canvas.style.height = overlay.style.width = overlay.style.height = css + 'px';
     const px = Math.round(css * Math.min(2, window.devicePixelRatio || 1));
-    if (px !== W) { W = px; canvas.width = canvas.height = overlay.width = overlay.height = W; key = '' }
+    if (px !== W) { W = px; canvas.width = canvas.height = N ; overlay.width = overlay.height = W; key = '' }
   }
   if (window.ResizeObserver) new ResizeObserver(fit).observe(canvas.parentElement);
   addEventListener('resize', fit);
